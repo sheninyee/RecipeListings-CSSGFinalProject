@@ -28,16 +28,16 @@ function ViewRecipe() {
         ) : recipes.length === 0 ? (
             <p>No recipes yet. Add one above!</p>
         ) : (
-            <ul className="recipe-list-card">
+            <div className="recipe-list-card">
                 {recipes.map((recipe) => (
                     <li key={recipe.id}>
                         <h2>{recipe.title}</h2>
                         <p>{recipe.description}</p>
-                        <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
-                        <p><strong>Tools:</strong> {recipe.tools}</p>
+                        <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
+                        <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
                     </li>
                 ))}
-            </ul>
+            </div>
         )}
     </main>
   )
