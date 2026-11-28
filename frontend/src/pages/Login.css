@@ -1,5 +1,7 @@
 .app {
-  max-width: 600px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 48px 16px;
   text-align: left;
@@ -8,7 +10,7 @@
 .user-login-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 24px;
 }
 
