@@ -4,7 +4,6 @@ function Signup() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) { // Update to handle auth information
     e.preventDefault()
@@ -23,6 +22,7 @@ function Signup() {
         <label htmlFor="username">Username</label>
         <input
           id="username"
+          value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Username"
         />
@@ -30,6 +30,7 @@ function Signup() {
         <input
           id="password"
           type="password"
+          value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
         />
