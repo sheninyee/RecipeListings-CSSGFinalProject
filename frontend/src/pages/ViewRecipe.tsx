@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react'
+import { getRecipes, type Recipe } from '../api'
+import '../App.css'
+
+function ViewRecipe() {
+  const [recipes, viewRecipes] = useState<Recipe[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    getRecipes()
+      .then(viewRecipes)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const recipe = recipes.find((recipe) => recipe.id === 9)
+
+  return (
+    <main className="app">
+      <h1>Here you can view an example recipe</h1>
+
+        {error && <p className="error">{error}</p>}
+        {loading ? (
+            <p>Loading...</p>
+        ) : recipes.length === 0 ? (
+            <p>No recipes available.</p>
+        ) : !recipe ? (
+            <p>Cannot find the requested recipe.</p>
+        ) : (
+            <div className="recipe-list-card">
+                <h2>{recipe.title}</h2>
+                <p>{recipe.description}</p>
+                <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
+                <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
+            </div>
+        )}
+    </main>
+  )
+}
+
+export default ViewRecipe
