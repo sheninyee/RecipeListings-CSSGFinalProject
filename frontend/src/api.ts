@@ -43,16 +43,6 @@ export type Recipe = {
   deleted_at: string | null;
 };
 
-async function requestRecipe<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || `Request failed: ${res.status}`);
-  return data;
-}
-
 export function getRecipes() {
   return request<Recipe[]>('/api/recipe');
 }
@@ -62,4 +52,17 @@ export function createRecipe(title: string, description: string, ingredients: st
     method: 'POST',
     body: JSON.stringify({ title, description, ingredients, tools }),
   });
+}
+
+export type Profile = {
+  id: number;
+  name: string | null;
+  email: string;
+  created_at: string;
+  deleted_at: string | null;
+  is_demo: boolean;
+};
+
+export function getProfile(profileId: number) {
+  return request<Profile>(`/api/profile/${profileId}`);
 }

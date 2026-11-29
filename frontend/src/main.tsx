@@ -6,7 +6,7 @@ import Login from './pages/Login.tsx'
 import CreateRecipe from './pages/CreateRecipe.tsx'
 import ViewRecipe from './pages/ViewRecipe.tsx'
 import RecipeList from './pages/RecipeList.tsx'
-import Profile from './pages/Profile.tsx'
+import ViewProfile from './pages/ViewProfile.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,6 +15,6 @@ createRoot(document.getElementById('root')!).render(
     <CreateRecipe />
     <ViewRecipe />
     <RecipeList />
-    <Profile />
+    <ViewProfile />
   </StrictMode>
 )

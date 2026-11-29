@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import exampleRouter from './routes/example.js';
 import recipeRouter from './routes/recipe.js';
+import profileRouter from './routes/profile.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +25,7 @@ app.get('/health', (req, res) => {
 // Routes
 app.use('/api/example', exampleRouter);
 app.use('/api/recipe', recipeRouter);
+app.use('/api/profile', profileRouter);
 
 // 404 for anything else
 app.use((req, res) => {

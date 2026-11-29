@@ -4,10 +4,6 @@ import '../App.css'
 
 function RecipeList() {
   const [recipes, viewRecipes] = useState<Recipe[]>([])
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [ingredients, setIngredients] = useState('')
-  const [tools, setTools] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -20,17 +16,17 @@ function RecipeList() {
 
   return (
     <main className="app">
-      <h1>title</h1>
+      <h1>View Recipes</h1>
 
         {error && <p className="error">{error}</p>}
         {loading ? (
             <p>Loading...</p>
         ) : recipes.length === 0 ? (
-            <p>No recipes yet. Add one above!</p>
+            <p>No recipes yet. Add your own!</p>
         ) : (
-            <ul className="recipe-list-card">
+            <ul className="recipe-list">
                 {recipes.map((recipe) => (
-                    <li key={recipe.id}>
+                    <li className="recipe-list-card" key={recipe.id}>
                         <h2>{recipe.title}</h2>
                         <p>{recipe.description}</p>
                         <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
