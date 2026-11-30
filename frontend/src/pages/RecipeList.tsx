@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getRecipes, type Recipe } from '../api'
 import { Link } from 'react-router'
 import '../App.css'
+import { getRecipeImageUrl } from '../supabase'
 
 function RecipeList() {
   const [recipes, viewRecipes] = useState<Recipe[]>([])
@@ -29,13 +30,15 @@ function RecipeList() {
                 {recipes.map((recipe) => (
                     <li className="recipe-list-card" key={recipe.id}>
                         <Link to={`/recipes/${recipe.id}`} className="recipe-card-link">
-                        <h2>{recipe.title}</h2>
-                        <p>{recipe.description}</p>
-                        <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
-                        <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
-                        {recipe.time_needed != null && <p><strong>Time:</strong> {recipe.time_needed}</p>}
-                        {recipe.serving_size != null && <p><strong>Serves:</strong> {recipe.serving_size}</p>}
-                        {recipe.steps && <p className="recipe-steps"><strong>Steps:</strong>{'\n'}{recipe.steps}</p>}
+                          <div className="recipe-detail-content">
+                            <section className="recipe-detail-text">
+                              <h2>{recipe.title}</h2>
+                              {recipe.description && <p>{recipe.description}</p>}
+                              <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
+                              <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
+                            </section>
+                            {recipe.image_path && <img className="recipe-image" src={getRecipeImageUrl(recipe.image_path)} alt={recipe.title} />}
+                          </div>
                         </Link>
                     </li>
                 ))}

@@ -35,6 +35,7 @@ function ViewRecipe() {
                 <div className="recipe-detail-content">
                     <section className="recipe-detail-text">
                         <h2>{recipe.title}</h2>
+                        {recipe.author != null && <p><strong>Author:</strong> {recipe.author}</p>}
                         {recipe.description && <p>{recipe.description}</p>}
                         <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
                         <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>

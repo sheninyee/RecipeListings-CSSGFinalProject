@@ -34,6 +34,7 @@ export function createExample(title: string) {
 export type Recipe = {
   id: number;
   profile_id: number;   // need to add auth to get this!
+  author?: string | null;
   title: string;
   description: string | null;
   ingredients: string | null;

@@ -11,7 +11,21 @@ router.get('/', async (req, res) => {
     .order('created_at', { ascending: false });
 
   if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
+  if (data.length === 0) return res.json([]);
+
+  const profileIds = [...new Set(data.map((recipe) => recipe.profile_id))];
+  const { data: profiles, error: profileError } = await supabase
+    .from('profile')
+    .select('id, name')
+    .in('id', profileIds);
+
+  if (profileError) return res.status(500).json({ error: profileError.message });
+
+  const profileNames = new Map(profiles.map((profile) => [profile.id, profile.name]));
+  res.json(data.map((recipe) => ({
+    ...recipe,
+    author: profileNames.get(recipe.profile_id) ?? null,
+  })));
 });
 
 // POST /api/recipe -> create a row. Body: { "title": "..." }
