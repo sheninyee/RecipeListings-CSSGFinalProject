@@ -54,6 +54,14 @@ export function createRecipe(title: string, description: string, ingredients: st
   });
 }
 
+export type ProfileStats = {
+  recipesSaved: number | 'N/A';
+  recipesCreated: number;
+  recipesLiked: number | 'N/A';
+  recipesCommented: number | 'N/A';
+  recipesShared: number | 'N/A';
+};
+
 export type Profile = {
   id: number;
   auth_user_id: string | null;
@@ -62,6 +70,7 @@ export type Profile = {
   created_at: string;
   deleted_at: string | null;
   is_demo: boolean;
+  stats: ProfileStats;
 };
 
 export function getProfile(profileId: number) {

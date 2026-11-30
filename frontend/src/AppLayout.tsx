@@ -35,8 +35,7 @@ function AppLayout() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Temporary route for your current hardcoded recipe ID 9 */}
-        <Route path="/view-recipe" element={<ViewRecipe />} />
+        <Route path="/recipes/:id" element={<ViewRecipe />} />
       </Routes>
     </>
   )

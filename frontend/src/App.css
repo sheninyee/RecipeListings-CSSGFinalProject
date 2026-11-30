@@ -123,3 +123,9 @@
   padding: 0;
   margin: 0;
 }
+
+.recipe-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}

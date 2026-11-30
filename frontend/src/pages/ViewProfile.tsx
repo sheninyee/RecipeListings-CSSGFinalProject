@@ -25,9 +25,14 @@ function ViewProfile() {
 
         {profile && (
             <>
-                <h1>{profile.name}</h1>
-                <h1>{profile.email}</h1>
-                <h1>Your Stats</h1>
+                <h1>Name: {profile.name}</h1>
+                <h1>Email: {profile.email}</h1>
+                <h1>Your Stats:</h1>
+                <p><strong>Recipes Saved:</strong> {profile.stats.recipesSaved}</p>
+                <p><strong>Recipes Created:</strong> {profile.stats.recipesCreated}</p>
+                <p><strong>Recipes Liked:</strong> {profile.stats.recipesLiked}</p>
+                <p><strong>Recipes Commented:</strong> {profile.stats.recipesCommented}</p>
+                <p><strong>Recipes Shared:</strong> {profile.stats.recipesShared}</p>
             </>
         )}  
         
