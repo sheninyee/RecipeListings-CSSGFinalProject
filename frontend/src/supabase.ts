@@ -18,3 +18,7 @@ export function getSupabaseClient() {
 
   return client
 }
+
+export function getRecipeImageUrl(imagePath: string) {
+  return getSupabaseClient().storage.from('recipe-images').getPublicUrl(imagePath).data.publicUrl
+}

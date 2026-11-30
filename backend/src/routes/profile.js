@@ -3,6 +3,41 @@ import { supabase } from '../supabase.js';
 
 const router = Router();
 
+// PATCH /api/profile/name -> set the signed-in user's name once
+router.patch('/name', async (req, res) => {
+  const accessToken = req.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!accessToken) return res.status(401).json({ error: 'Please sign in to set your profile name' });
+
+  const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+  if (!name || name.length > 60) {
+    return res.status(400).json({ error: 'Name must be between 1 and 60 characters' });
+  }
+
+  const { data: { user }, error: authError } = await supabase.auth.getUser(accessToken);
+  if (authError || !user) return res.status(401).json({ error: 'Please sign in to set your profile name' });
+
+  const { data, error } = await supabase
+    .from('profile')
+    .update({ name })
+    .eq('auth_user_id', user.id)
+    .is('name', null)
+    .select('name')
+    .maybeSingle();
+
+  if (error) return res.status(500).json({ error: error.message });
+  if (data) return res.json(data);
+
+  const { data: profile, error: lookupError } = await supabase
+    .from('profile')
+    .select('id, name')
+    .eq('auth_user_id', user.id)
+    .maybeSingle();
+
+  if (lookupError) return res.status(500).json({ error: lookupError.message });
+  if (!profile) return res.status(404).json({ error: 'Profile not found' });
+  return res.status(409).json({ error: 'Your profile name has already been set' });
+});
+
 // POST /api/profile -> create or return the profile for a Supabase Auth user
 router.post('/', async (req, res) => {
   const { authUserId } = req.body ?? {};
@@ -65,7 +100,25 @@ router.get('/:profileId', async (req, res) => {
 
   if (error) return res.status(500).json({ error: error.message });
   if (!data) return res.status(404).json({ error: 'Profile not found' });
-  res.json(data);
+
+  const { count: recipesCreated, error: recipeError } = await supabase
+    .from('recipe')
+    .select('id', { count: 'exact', head: true })
+    .eq('profile_id', profileId)
+    .is('deleted_at', null);
+
+  if (recipeError) return res.status(500).json({ error: recipeError.message });
+
+  res.json({
+    ...data,
+    stats: {
+      recipesSaved: 'N/A',
+      recipesCreated: recipesCreated ?? 0,
+      recipesLiked: 'N/A',
+      recipesCommented: 'N/A',
+      recipesShared: 'N/A',
+    },
+  });
 });
 
 export default router;
