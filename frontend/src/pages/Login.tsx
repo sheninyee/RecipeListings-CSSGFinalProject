@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { ensureProfile } from '../api'
 import { getSupabaseClient } from '../supabase'
 import './Login.css'
 
@@ -17,12 +18,13 @@ function Login() {
     setIsSubmitting(true)
 
     try {
-      const { error: signinError } = await getSupabaseClient().auth.signInWithPassword({
+      const { data, error: signinError } = await getSupabaseClient().auth.signInWithPassword({
         email,
         password,
       })
 
       if (signinError) throw signinError
+      await ensureProfile(data.user.id)
       setMessage('You are signed in.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.')

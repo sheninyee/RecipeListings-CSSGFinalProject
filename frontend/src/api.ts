@@ -67,3 +67,10 @@ export type Profile = {
 export function getProfile(profileId: number) {
   return request<Profile>(`/api/profile/${profileId}`);
 }
+
+export function ensureProfile(authUserId: string) {
+  return request<Profile>('/api/profile', {
+    method: 'POST',
+    body: JSON.stringify({ authUserId }),
+  });
+}
