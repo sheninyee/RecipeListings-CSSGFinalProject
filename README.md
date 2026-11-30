@@ -10,10 +10,11 @@ frontend/   React app, which calls the API through src/api.ts
 How the pieces talk to each other:
 
 ```
-Browser (React on Vercel)  →  Express API (Render)  →  Supabase (Postgres)
+Browser (React on Vercel) → Express API (Render) → Supabase (recipe data)
+Browser (React on Vercel) → Supabase Auth (email/password)
 ```
 
-The frontend never talks to Supabase directly. It only calls your backend.
+Recipe data goes through the backend. The frontend uses Supabase Auth directly for email/password sign-up and sign-in with a browser-safe publishable key.
 
 ---
 
@@ -27,10 +28,14 @@ The frontend never talks to Supabase directly. It only calls your backend.
 |---|---|---|
 | **Project URL** | Address of your database | Backend |
 | **Secret** (`sb_secret_...`) | Full access. Bypasses Row Level Security. | **Backend only** |
-| **Publishable** (`sb_publishable_...`) | Limited access, safe in browsers | Not used yet (needed later for login) |
-| **JWKS** | Verifies user login tokens | Not used yet (needed later for auth) |
+| **Publishable** (`sb_publishable_...`) | Limited access, safe in browsers | Frontend |
+| **JWKS** | Verifies user login tokens | Backend (when protecting API routes) |
 
 > Older tutorials call the secret key the **service_role** key and the publishable key the **anon** key. They're the same idea with new names.
+
+Email/password authentication is enabled by default. In **Authentication → URL Configuration**, allow your frontend URL for email confirmations (locally, `http://localhost:5173`; add your deployed frontend URL when deploying).
+
+The schema creates a profile automatically whenever Supabase Auth creates a user. Re-run `backend/schema.sql` in the SQL Editor to apply this trigger to an existing project.
 
 ---
 
@@ -73,9 +78,11 @@ You type them into each platform's dashboard (or paste your `.env` contents; bot
 | `CORS_ORIGIN` | backend | `http://localhost:5173` | your Vercel URL |
 | `PORT` | backend | `3000` | **don't set it** (Render sets it for you) |
 | `VITE_API_URL` | frontend | `http://localhost:3000` | your Render URL |
+| `VITE_SUPABASE_URL` | frontend | your project URL | same |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | frontend | `sb_publishable_...` | same |
 
-**Why does the frontend only need one variable?**
-The frontend only talks to your backend, so it only needs the backend's address. The Supabase keys stay on the server.
+**Why is the publishable key in the frontend?**
+Supabase publishable (or legacy anon) keys are intended for browser use. Never put `SUPABASE_SECRET_KEY`, a service-role key, or any other secret in a `VITE_` variable. Protect exposed database data with Row Level Security.
 
 **Should I share my `.env` file with others?**
 No. Your secret key gives full access to your database. Everyone makes their own Supabase project and their own `.env`.
@@ -122,7 +129,7 @@ Vercel → **Add New → Project** → import the same repo.
 | Build Command | `npm run build` (default) |
 | Output Directory | `dist` (default) |
 
-**Environment variable:** `VITE_API_URL` = your Render URL (no trailing `/`, no `/api`).
+**Environment variables:** `VITE_API_URL` = your Render URL (no trailing `/`, no `/api`), plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from Supabase.
 
 **Where's my URL?** In the project dashboard under **Domains**, e.g. `https://my-app.vercel.app`. Use this short one, not the long URLs with random characters (those are per-deploy previews).
 

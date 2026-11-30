@@ -56,6 +56,7 @@ export function createRecipe(title: string, description: string, ingredients: st
 
 export type Profile = {
   id: number;
+  auth_user_id: string | null;
   name: string | null;
   email: string;
   created_at: string;
