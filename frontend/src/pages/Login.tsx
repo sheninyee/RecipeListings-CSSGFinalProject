@@ -34,7 +34,7 @@ function Login() {
   }
 
   return (
-    <main className="app">
+    <main className="app user-login-page">
       <h1>Sign in</h1>
 
       <form onSubmit={handleSubmit} className="user-login-form">

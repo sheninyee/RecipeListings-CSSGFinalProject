@@ -33,6 +33,9 @@ function RecipeList() {
                         <p>{recipe.description}</p>
                         <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
                         <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
+                        {recipe.time_needed != null && <p><strong>Time:</strong> {recipe.time_needed}</p>}
+                        {recipe.serving_size != null && <p><strong>Serves:</strong> {recipe.serving_size}</p>}
+                        {recipe.steps && <p className="recipe-steps"><strong>Steps:</strong>{'\n'}{recipe.steps}</p>}
                         </Link>
                     </li>
                 ))}
