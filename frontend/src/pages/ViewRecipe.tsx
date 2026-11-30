@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useParams } from 'react-router'
 import { getRecipes, type Recipe } from '../api'
 import '../App.css'
 
 function ViewRecipe() {
+  const { id } = useParams()
   const [recipes, viewRecipes] = useState<Recipe[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -14,11 +16,11 @@ function ViewRecipe() {
       .finally(() => setLoading(false))
   }, [])
 
-  const recipe = recipes.find((recipe) => recipe.id === 9)
+  const recipe = recipes.find((recipe) => recipe.id === Number(id))
 
   return (
     <main className="app">
-      <h1>Here you can view an example recipe</h1>
+      <h1>Recipe Details</h1>
 
         {error && <p className="error">{error}</p>}
         {loading ? (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getRecipes, type Recipe } from '../api'
+import { Link } from 'react-router'
 import '../App.css'
 
 function RecipeList() {
@@ -27,10 +28,12 @@ function RecipeList() {
             <ul className="recipe-list">
                 {recipes.map((recipe) => (
                     <li className="recipe-list-card" key={recipe.id}>
+                        <Link to={`/recipes/${recipe.id}`} className="recipe-card-link">
                         <h2>{recipe.title}</h2>
                         <p>{recipe.description}</p>
                         <p><strong>Ingredients:</strong> {recipe.ingredients ?? 'Not specified'}</p>
                         <p><strong>Tools:</strong> {recipe.tools ?? 'Not specified'}</p>
+                        </Link>
                     </li>
                 ))}
             </ul>
