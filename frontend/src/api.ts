@@ -34,10 +34,15 @@ export function createExample(title: string) {
 export type Recipe = {
   id: number;
   profile_id: number;   // need to add auth to get this!
+  author?: string | null;
   title: string;
   description: string | null;
   ingredients: string | null;
   tools: string | null;
+  time_needed: string | null;
+  serving_size: string | null;
+  steps: string | null;
+  image_path: string | null;
   created_at: string;
   last_edited_at: string;
   deleted_at: string | null;
@@ -47,10 +52,26 @@ export function getRecipes() {
   return request<Recipe[]>('/api/recipe');
 }
 
-export function createRecipe(title: string, description: string, ingredients: string, tools: string) {
+export function createRecipe(
+  recipe: {
+    title: string;
+    description?: string;
+    ingredients?: string;
+    tools?: string;
+    time_needed?: string;
+    serving_size?: string;
+    steps?: string;
+    image_path?: string;
+  },
+  accessToken?: string,
+) {
   return request<Recipe>('/api/recipe', {
     method: 'POST',
-    body: JSON.stringify({ title, description, ingredients, tools }),
+    headers: {
+      'Content-Type': 'application/json',
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+    body: JSON.stringify(recipe),
   });
 }
 
@@ -81,5 +102,16 @@ export function ensureProfile(authUserId: string) {
   return request<Profile>('/api/profile', {
     method: 'POST',
     body: JSON.stringify({ authUserId }),
+  });
+}
+
+export function setProfileName(name: string, accessToken: string) {
+  return request<{ name: string }>('/api/profile/name', {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ name }),
   });
 }
