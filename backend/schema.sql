@@ -23,6 +23,30 @@ create table if not exists profile (
   is_demo boolean not null default false
 );
 
+alter table public.profile
+  add column if not exists auth_user_id uuid references auth.users(id) on delete set null;
+
+create unique index if not exists profile_auth_user_id_key
+  on public.profile (auth_user_id);
+
+create or replace function public.handle_new_auth_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profile (auth_user_id, email)
+  values (new.id, new.email);
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_auth_user();
+
 create table if not exists recipe (
   id bigint generated always as identity primary key,
   profile_id bigint not null references profile(id),
